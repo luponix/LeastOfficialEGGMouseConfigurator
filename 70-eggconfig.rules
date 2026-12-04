@@ -1,0 +1,5 @@
+# eggconfig: give the logged-in user access to the config interface of supported Endgame Gear mice.
+# 1970 = 4k dongle (OP1w 4k, OP1w 4k v2, XM2w 4k, XM2w 4k v2)
+# Cable: 1972 = OP1w 4k, 1984 = OP1w 4k v2, 1968 = XM2w 4k, 1982 = XM2w 4k v2,
+#        1964 = OP1 8k, 1978 = OP1 8k v2, 1976 = OP1 8k Purple Frost, 1966 = XM2 8k, 1980 = XM2 8k v2
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="3367", ATTRS{idProduct}=="1970|1972|1984|1968|1982|1964|1978|1976|1966|1980", TAG+="uaccess"

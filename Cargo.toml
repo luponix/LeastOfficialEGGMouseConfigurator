@@ -1,0 +1,37 @@
+[package]
+name = "eggconfig"
+version = "0.1.0"
+edition = "2024"
+description = "Unofficial Linux configuration tool for Endgame Gear mice (OP1, OP1w, XM2 and XM2w 4k/8k)"
+license = "MIT"
+repository = "https://github.com/luponix/LeastOfficialEGGMouseConfigurator"
+rust-version = "1.88"
+keywords = ["mouse", "hid", "endgame-gear", "linux", "tui"]
+categories = ["command-line-utilities", "hardware-support"]
+
+[dependencies]
+anyhow = "1.0.104"
+clap = { version = "4.6.7", features = ["derive"] }
+libc = "0.2.191"
+ratatui = "0.30.2"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+
+[package.metadata.deb]
+maintainer = "luponix <34916038+luponix@users.noreply.github.com>"
+section = "utils"
+assets = [
+    ["target/release/eggconfig", "usr/bin/", "755"],
+    ["70-eggconfig.rules", "usr/lib/udev/rules.d/", "644"],
+    ["LICENSE", "usr/share/doc/eggconfig/", "644"],
+]
+
+[package.metadata.generate-rpm]
+assets = [
+    { source = "target/release/eggconfig", dest = "/usr/bin/eggconfig", mode = "755" },
+    { source = "70-eggconfig.rules", dest = "/usr/lib/udev/rules.d/70-eggconfig.rules", mode = "644" },
+    { source = "LICENSE", dest = "/usr/share/doc/eggconfig/LICENSE", mode = "644", doc = true },
+]
